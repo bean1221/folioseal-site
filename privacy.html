@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy / 隐私政策 — FolioSeal (封页箱)</title>
+  <meta name="description" content="FolioSeal (封页箱) Privacy Policy: 100% on-device offline processing, zero servers, zero tracking, Data Not Collected." />
+  <style>
+    :root {
+      --bg: #F2F4F8;
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-strong: #FFFFFF;
+      --ink: #141923;
+      --muted: #556074;
+      --border: rgba(20, 25, 35, 0.08);
+      --cobalt: #2E5EE1;
+      --teal: #0E988B;
+      --radius-outer: 30px;
+      --radius-inner: 22px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0E1118;
+        --surface: rgba(22, 27, 38, 0.9);
+        --surface-strong: #171D29;
+        --ink: #F2F5FA;
+        --muted: #9BA7BC;
+        --border: rgba(255, 255, 255, 0.09);
+        --cobalt: #6B9EFF;
+        --teal: #34C6B8;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "IBM Plex Sans", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(640px 420px at 10% 4%, rgba(230, 93, 56, 0.1), transparent 65%),
+        radial-gradient(720px 480px at 90% 8%, rgba(46, 94, 225, 0.11), transparent 65%),
+        var(--bg);
+      line-height: 1.7;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+    }
+    .pill {
+      display: inline-flex;
+      padding: 8px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-outer);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .doc {
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      padding: 28px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal);
+      background: rgba(14, 152, 139, 0.12);
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
+    h2 { margin: 24px 0 8px; font-size: 18px; }
+    p, li { color: var(--muted); font-size: 15px; }
+    ul { padding-left: 20px; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    a { color: var(--cobalt); }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav>
+      <a class="brand" href="./index.html">
+        <img src="./assets/app-icon.png" alt="FolioSeal App Icon" width="38" height="38" />
+        <span>FolioSeal · 封页箱</span>
+      </a>
+      <div>
+        <a class="pill" href="#zh">简体中文</a>
+        <a class="pill" href="./index.html">Support / 支持主页</a>
+      </div>
+    </nav>
+
+    <section class="shell" aria-label="English Privacy Policy">
+      <article class="doc">
+        <span class="badge">DATA NOT COLLECTED</span>
+        <h1>Privacy Policy</h1>
+        <p class="meta">Last updated: November 30, 2026</p>
+
+        <h2>1. 100% On-Device, Zero Data Collection</h2>
+        <p>
+          <strong>FolioSeal</strong> processes all photos, screenshots, and PDF documents strictly on your iPhone.
+          Privacy metadata inspection and scrubbing (EXIF, GPS, IPTC, TIFF, MakerNote, PNG/XMP, and PDF metadata),
+          Auto Privacy Redact (Apple Vision OCR, face detection, barcode/QR detection, and NaturalLanguage entity detection),
+          PDF merge/split/compress, Photos to PDF, anti-theft watermarking, image format/resize conversion, and Share Extension
+          actions execute 100% locally without network transmission.
+        </p>
+        <ul>
+          <li><strong>No cloud servers or uploads</strong>: Your files never leave your device.</li>
+          <li><strong>No user accounts</strong>: No sign-up, email, phone number, or identity data is requested.</li>
+          <li><strong>No ads, analytics, or third-party tracking SDKs</strong>: We collect zero telemetry, crash data, IDFA, or location data.</li>
+        </ul>
+
+        <h2>2. Local Sandbox Storage &amp; Shredding</h2>
+        <p>
+          Output files and lightweight local history records remain inside your iPhone's private app sandbox (and the local
+          App Group container <code>group.com.bean.folioseal</code> solely to hand off files from the iOS Share Extension to
+          the main app). Temporary files can be auto-cleaned on backgrounding (enabled by default), and you can permanently
+          shred all local records and cached files at any time.
+        </p>
+
+        <h2>3. Device Permissions</h2>
+        <ul>
+          <li><strong>Photo Library</strong>: Used only when you explicitly pick photos to process or tap Save to Photos.</li>
+          <li><strong>Files</strong>: Used only for documents you explicitly select via the system picker or Share Sheet.</li>
+        </ul>
+
+        <h2>4. In-App Purchases</h2>
+        <p>
+          Optional Pro upgrades (Lifetime Purchase, Non-Renewing 1-Year Pass, and 1-Year Pass to Lifetime Upgrade) are handled
+          exclusively by Apple through StoreKit 2. FolioSeal never accesses or stores your Apple ID or payment details.
+        </p>
+
+        <h2>5. Contact &amp; Updates</h2>
+        <p>
+          Future revisions will appear on this page with an updated date. For support, visit
+          <a href="./index.html">FolioSeal Support</a>.
+        </p>
+      </article>
+    </section>
+
+    <section id="zh" class="shell" lang="zh-Hans" aria-label="简体中文隐私政策">
+      <article class="doc">
+        <span class="badge">不收集任何数据</span>
+        <h1>隐私政策</h1>
+        <p class="meta">最后更新：2026 年 11 月 30 日</p>
+
+        <h2>1. 100% 本机离线，不收集任何数据</h2>
+        <p>
+          <strong>封页箱（FolioSeal）</strong> 对照片、截图与 PDF 文档的全部处理——包括隐私体检与去痕（清除 EXIF、GPS 定位、IPTC、TIFF、相机注记、PNG/XMP 与 PDF 隐藏元数据）、智能隐私打码（端侧 Apple Vision OCR、人脸检测、二维码/条形码检测与 NaturalLanguage 离线实体识别）、PDF 合并/拆分/压缩、图片转 PDF、防盗水印、图片格式与尺寸转换以及系统分享扩展——均 100% 在您的 iPhone 本机完成。
+        </p>
+        <ul>
+          <li><strong>无服务器、零上传</strong>：您的文件永远不会离开您的设备。</li>
+          <li><strong>无需注册账号</strong>：不收集姓名、手机号、邮箱或任何身份信息。</li>
+          <li><strong>无广告、无统计、无第三方追踪 SDK</strong>：不收集使用行为、设备标识（IDFA）或位置信息。</li>
+        </ul>
+
+        <h2>2. 本机沙盒存储与一键粉碎</h2>
+        <p>
+          输出文件与本地处理箱记录仅存放在 iPhone 私有应用沙盒内（系统分享扩展仅通过本机 App Group 容器 <code>group.com.bean.folioseal</code> 将您选中的文件交给主应用）。应用默认在切到后台时自动清理临时缓存，您也可以随时一键粉碎全部本地记录与临时文件。
+        </p>
+
+        <h2>3. 系统权限说明</h2>
+        <ul>
+          <li><strong>相册权限</strong>：仅在您主动选择图片处理或点击「保存到相册」时调用，绝不后台扫描相册。</li>
+          <li><strong>文件权限</strong>：仅访问您通过系统文件选择器或分享菜单主动选中的文档。</li>
+        </ul>
+
+        <h2>4. 应用内购</h2>
+        <p>
+          可选的 Pro 升级（终身买断、非自动续费 1 年期 Pro 年卡、年卡补差升级终身）完全由 Apple 通过 StoreKit 2 处理，封页箱不会获取或存储您的 Apple ID 或支付信息。
+        </p>
+
+        <h2>5. 更新与支持</h2>
+        <p>
+          如本政策有更新，将在本页面发布最新版本并更新日期。如需技术支持，请访问
+          <a href="./index.html">封页箱支持主页</a>。
+        </p>
+      </article>
+    </section>
+
+    <footer>
+      <p>FolioSeal (封页箱) · <a href="./index.html">Support / 支持主页</a></p>
+    </footer>
+  </main>
+</body>
+</html>

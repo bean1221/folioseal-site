@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FolioSeal (封页箱) — 100% Offline PDF &amp; Image Privacy Toolbox</title>
+  <meta name="description" content="FolioSeal (封页箱) is a 100% on-device offline PDF & image privacy toolbox for iPhone: Auto Privacy Redact, EXIF/GPS & PDF metadata scrubbing, PDF merge/split/compress, and anti-theft watermarking." />
+  <style>
+    :root {
+      --bg: #F2F4F8;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-strong: #FFFFFF;
+      --hero-top: #CFE4FF;
+      --hero-bottom: #F2F8FF;
+      --ink: #141923;
+      --muted: #556074;
+      --border: rgba(20, 25, 35, 0.08);
+      --cobalt: #2E5EE1;
+      --vermilion: #E65D38;
+      --teal: #0E988B;
+      --radius-outer: 30px;
+      --radius-inner: 22px;
+      --shadow: 0 18px 48px rgba(26, 42, 74, 0.07);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0E1118;
+        --surface: rgba(22, 27, 38, 0.86);
+        --surface-strong: #171D29;
+        --hero-top: #182947;
+        --hero-bottom: #121A2B;
+        --ink: #F2F5FA;
+        --muted: #9BA7BC;
+        --border: rgba(255, 255, 255, 0.09);
+        --cobalt: #6B9EFF;
+        --vermilion: #FF7B57;
+        --teal: #34C6B8;
+        --shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "IBM Plex Sans", "Helvetica Neue", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(640px 420px at 10% 4%, rgba(230, 93, 56, 0.12), transparent 65%),
+        radial-gradient(720px 480px at 90% 8%, rgba(46, 94, 225, 0.13), transparent 65%),
+        var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(46, 94, 225, 0.22);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .pill.primary {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+    .shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-outer);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      backdrop-filter: blur(18px);
+    }
+    .hero {
+      background: linear-gradient(155deg, var(--hero-top) 0%, var(--hero-bottom) 100%);
+      border-radius: var(--radius-inner);
+      padding: 36px 32px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--teal);
+      background: rgba(14, 152, 139, 0.12);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4.4vw, 42px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+    .subtitle {
+      margin: 0 0 18px;
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 680px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .section-title {
+      margin: 8px 6px 14px;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+    }
+    .faq dt {
+      font-weight: 700;
+      margin-top: 14px;
+      font-size: 15px;
+    }
+    .faq dt:first-child { margin-top: 0; }
+    .faq dd {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer a {
+      color: var(--cobalt);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav>
+      <a class="brand" href="./index.html">
+        <img src="./assets/app-icon.png" alt="FolioSeal App Icon" width="40" height="40" />
+        <span>FolioSeal · 封页箱</span>
+      </a>
+      <div class="nav-links">
+        <a class="pill" href="#zh">简体中文</a>
+        <a class="pill primary" href="./privacy.html">Privacy Policy / 隐私政策</a>
+      </div>
+    </nav>
+
+    <!-- English Section -->
+    <section class="shell" aria-label="English Overview">
+      <div class="hero">
+        <span class="badge">100% ON-DEVICE · ZERO UPLOADS · DATA NOT COLLECTED</span>
+        <h1>FolioSeal — Offline PDF &amp; Image Privacy Toolbox</h1>
+        <p class="subtitle">
+          Scrub GPS/EXIF &amp; hidden PDF metadata, auto-redact faces, names, phones, addresses &amp; QR codes on-device, compress/merge/split PDFs, and stamp anti-theft watermarks—all without leaving your iPhone.
+        </p>
+        <div class="nav-links">
+          <a class="pill primary" href="./privacy.html">Read Privacy Policy</a>
+          <a class="pill" href="https://github.com/bean1221/folioseal-site/issues" rel="noopener">Support &amp; Feedback</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell" aria-label="Features">
+      <h2 class="section-title">8 Built-in Offline Tools</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Auto Privacy Redact</h3>
+          <p>On-device Apple Vision &amp; NaturalLanguage detection for faces, QR/barcodes, names, phones, multi-line addresses, dates, gender, ID/bank cards &amp; URLs. Mosaic, 5 solid colors, forensic seamless erase, zebra stripes, plus full-screen manual redaction.</p>
+        </article>
+        <article class="card">
+          <h3>Privacy Audit &amp; Scrub</h3>
+          <p>Inspect and strip GPS coordinates, camera make/model, MakerNote, capture timestamps, IPTC/XMP, and hidden PDF author/creator metadata in one tap.</p>
+        </article>
+        <article class="card">
+          <h3>PDF Compress</h3>
+          <p>Balanced, Extreme, Crisp Text, or a custom 15%–85% target-size slider with live estimated output size.</p>
+        </article>
+        <article class="card">
+          <h3>PDF Merge &amp; Split</h3>
+          <p>Reorder and combine multiple PDFs cleanly, or extract custom page ranges into standalone documents.</p>
+        </article>
+        <article class="card">
+          <h3>Anti-Theft Watermark</h3>
+          <p>Single-line or full-screen diagonal tiled watermarks for IDs and contracts, with 5 ink colors, opacity, angle, density, and saved templates.</p>
+        </article>
+        <article class="card">
+          <h3>Photos to PDF &amp; Format Resize</h3>
+          <p>Export photos to A4/Letter/Fit PDFs, or convert JPG, PNG, HEIC, and WebP with dynamic longest-edge pixel scaling.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell" aria-label="Support FAQ">
+      <h2 class="section-title">Support &amp; FAQ</h2>
+      <div class="card">
+        <dl class="faq">
+          <dt>Does FolioSeal upload my files to any server?</dt>
+          <dd>Never. Every engine runs 100% locally on your iPhone—even in Airplane Mode. App Store Privacy Label: Data Not Collected.</dd>
+
+          <dt>Are there ads or promotional watermarks on free exports?</dt>
+          <dd>No. Free exports are completely clean with zero ads and zero promotional watermarks.</dd>
+
+          <dt>How do Pro plans work? Does the 1-Year Pass auto-renew?</dt>
+          <dd>We offer a one-time Lifetime Purchase ($7.99 / ¥58) and a Non-Renewing 1-Year Pass ($4.99 / ¥38) that never auto-charges. Active 1-Year Pass holders can upgrade to Lifetime anytime by paying only the difference ($2.99 / ¥18). Use "Restore Purchases" in Settings on a new device.</dd>
+
+          <dt>Need help or found a bug?</dt>
+          <dd>Open a ticket on our public support tracker at <a href="https://github.com/bean1221/folioseal-site/issues" rel="noopener">github.com/bean1221/folioseal-site/issues</a> with your iOS version and steps to reproduce.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Simplified Chinese Section -->
+    <section id="zh" class="shell" lang="zh-Hans" aria-label="简体中文简介与技术支持">
+      <div class="hero">
+        <span class="badge">100% 纯本机离线 · 零上传 · 不收集任何数据</span>
+        <h1>封页箱（FolioSeal）— 本地 PDF 与图片隐私处理箱</h1>
+        <p class="subtitle">
+          纯本机端侧完成：智能隐私打码（人脸/二维码/姓名/电话/折行地址/证件号）、照片 EXIF/GPS 与 PDF 元数据体检清除、PDF 压缩合并拆分、证件防盗水印与格式缩放。飞行模式可用，无广告，免费导出绝不加推广水印。
+        </p>
+      </div>
+    </section>
+
+    <section class="shell" lang="zh-Hans" aria-label="常见问题">
+      <h2 class="section-title">常见问题与技术支持</h2>
+      <div class="card">
+        <dl class="faq">
+          <dt>1. 封页箱会上传我的证件照或 PDF 合同吗？</dt>
+          <dd>绝不上传。全部识别、打码、压缩、水印与去痕均在 iPhone 设备端离线运行，断网飞行模式同样完整可用，App Store 隐私标签为「不收集任何数据」。</dd>
+
+          <dt>2. 1 年期 Pro 年卡到期会自动扣费吗？</dt>
+          <dd>不会。封页箱采用「终身买断（¥58，主推）+ 非自动续费 1 年卡（¥38）」模式，年卡到期不自动续费；有效期内随时可仅补差价 ¥18 升级终身买断。</dd>
+
+          <dt>3. 如何恢复已购买的 Pro 权益？</dt>
+          <dd>更换设备或重装后，打开「封页箱 → 设置 → 恢复购买」即可通过 Apple StoreKit 2 自动同步权益。</dd>
+
+          <dt>4. 问题反馈与技术支持</dt>
+          <dd>如遇使用疑问或建议，请前往 <a href="https://github.com/bean1221/folioseal-site/issues" rel="noopener">GitHub 技术支持页面</a> 提交反馈，我们会尽快跟进。</dd>
+        </dl>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        FolioSeal (封页箱) · <a href="./privacy.html">Privacy Policy / 隐私政策</a> ·
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">Apple Standard EULA</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
